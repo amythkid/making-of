@@ -7,38 +7,44 @@ changes from version to version: panels slide, text moves, new parts grow in. Be
 the lines changed, and a terminal replaying what ran.
 
 ```
-making-of make https://github.com/excalidraw/excalidraw
+docker run --rm -v ./out:/app/out ghcr.io/amythkid/making-of excalidraw/excalidraw
 ```
 
-## Install
+## Make a film: no install (on GitHub)
+
+1. Fork this repo (top right: **Fork**).
+2. In your fork, open the **Actions** tab and click **I understand my workflows, go ahead and enable them**.
+3. Pick **Make a film**, click **Run workflow**, paste a link like `https://github.com/excalidraw/excalidraw`.
+4. Come back in 30–60 minutes. The film is under the run's **Artifacts**.
+
+It runs on GitHub's computers, free for public repos. Nothing runs on yours.
+
+## Make a film: one command (needs Docker)
+
+```
+docker run --rm -v ./out:/app/out ghcr.io/amythkid/making-of excalidraw/excalidraw
+```
+
+The film lands in `./out/excalidraw.mp4`. The first run downloads the container (about 2 GB).
+Add `--title "Excalidraw" --max 30 --style git` to change it. On Linux, add `--user $(id -u)` after `docker run`.
+
+No Docker? On a Mac: `brew install colima docker && colima start` (run the command from a folder inside your home folder: Colima only shares that).
+
+## For tinkerers: run from source
 
 You need Node 20+, git, ffmpeg and Docker.
 
 ```
-git clone <this repo> && cd making-of
-npm install
-npm run setup          # downloads the browser used to render films
-npm run doctor         # checks everything, says how to fix what's missing
+git clone https://github.com/amythkid/making-of && cd making-of
+npm install && npm run setup
+npm run doctor                                   # checks everything, says how to fix what's missing
+node cli.mjs excalidraw/excalidraw               # → out/excalidraw.mp4 (capture runs sealed in Docker)
+node cli.mjs watch excalidraw                    # scrub through it in the browser
+node cli.mjs film excalidraw --style git         # re-render in another look, about a minute
 ```
 
-On a Mac: `brew install node ffmpeg colima docker && colima start` covers it (or use Docker Desktop).
-
-## Make a film
-
-```
-node cli.mjs make https://github.com/you/your-app          # → out/your-app.mp4
-node cli.mjs make ../my-app --title "My App" --max 40      # a folder works too
-node cli.mjs watch your-app                                # scrub through it in the browser
-```
-
-`make` is `capture` followed by `film`. Run them separately to re-render without capturing again:
-
-```
-node cli.mjs capture <repo> --name app      # slow: installs and runs each version
-node cli.mjs film app --style studio        # fast: about a minute
-```
-
-Looks: `--style studio` (default: dark, commit graph, filmstrip, terminal), `git`, `devtools`, `terminal`, `editor`.
+Looks: `studio` (default: dark, commit graph, filmstrip, terminal), `git`, `devtools`, `terminal`, `editor`.
+Each version takes 1–5 minutes to install and run; `--max` (default 20) sets how many are tried.
 
 ## What works
 

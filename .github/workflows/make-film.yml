@@ -1,0 +1,57 @@
+# Actions tab → "Make a film" → Run workflow → paste a repo link. The film appears under the run's Artifacts.
+# Runs on GitHub's computers, inside the same sealed container as on your machine. Free for public repos.
+name: Make a film
+run-name: "Film of ${{ inputs.repo }}"
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "GitHub link of the project to film (https://github.com/owner/repo)"
+        required: true
+      title:
+        description: "Title shown in the film (optional)"
+        required: false
+      max:
+        description: "How many versions to try (more = longer film, slower: about 2 min each)"
+        default: "20"
+      style:
+        description: "Look"
+        type: choice
+        options: [studio, git, devtools, terminal, editor]
+        default: studio
+      app:
+        description: "Monorepo only: folder of the app, e.g. apps/web (optional)"
+        required: false
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the capture container
+        run: docker build -t making-of .
+      - name: Capture every version and render
+        env: # inputs pass through env, never pasted into the script
+          REPO: ${{ inputs.repo }}
+          TITLE: ${{ inputs.title }}
+          MAX: ${{ inputs.max }}
+          STYLE: ${{ inputs.style }}
+          APP: ${{ inputs.app }}
+        run: |
+          [[ "$REPO" =~ ^https://(github\.com|gitlab\.com|codeberg\.org)/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/?$ ]] || { echo "::error::Paste a link like https://github.com/owner/repo"; exit 1; }
+          [[ "$MAX" =~ ^[0-9]+$ ]] || { echo "::error::max must be a number"; exit 1; }
+          args=(make "$REPO" --max "$MAX" --style "$STYLE")
+          [ -n "$TITLE" ] && args+=(--title "$TITLE")
+          [ -n "$APP" ] && args+=(--app "$APP")
+          mkdir -p out && chmod 777 out
+          docker run --rm --init --cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges --tmpfs /tmp:rw,exec,size=3g -v "$PWD/out:/app/out" making-of "${args[@]}"
+          ls -la out
+      - name: Upload the film
+        uses: actions/upload-artifact@v4
+        with:
+          name: film
+          path: out/*.mp4
+          if-no-files-found: error
+          retention-days: 30
