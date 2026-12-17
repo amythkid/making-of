@@ -1,0 +1,6 @@
+node_modules
+work
+out
+.git
+setups/private
+*.mp4

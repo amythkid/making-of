@@ -1,0 +1,6 @@
+node_modules
+work
+out
+setups/private
+.DS_Store
+*.mp4

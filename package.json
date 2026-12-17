@@ -1,0 +1,22 @@
+{
+  "name": "making-of",
+  "version": "0.1.0",
+  "description": "A film of your interface growing up, from first commit to today.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "making-of": "./cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "playwright install chromium",
+    "doctor": "node cli.mjs doctor",
+    "test": "node --test test/match.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}
