@@ -12,7 +12,7 @@ on:
         description: "Title shown in the film (optional)"
         required: false
       max:
-        description: "How many versions to try (more = longer film, slower: about 2 min each)"
+        description: "How many versions to try (more = longer film; under a minute each on GitHub)"
         default: "20"
       style:
         description: "Look"

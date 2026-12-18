@@ -15,7 +15,7 @@ docker run --rm -v ./out:/app/out ghcr.io/amythkid/making-of excalidraw/excalidr
 1. Fork this repo (top right: **Fork**).
 2. In your fork, open the **Actions** tab and click **I understand my workflows, go ahead and enable them**.
 3. Pick **Make a film**, click **Run workflow**, paste a link like `https://github.com/excalidraw/excalidraw`.
-4. Come back in 30–60 minutes. The film is under the run's **Artifacts**.
+4. Come back in about 15–30 minutes. The film is under the run's **Artifacts**.
 
 It runs on GitHub's computers, free for public repos. Nothing runs on yours.
 
