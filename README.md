@@ -6,6 +6,12 @@ Point it at a repo. It checks out old versions, runs each one, records the scree
 changes from version to version: panels slide, text moves, new parts grow in. Below it, a timeline shows the commit graph,
 the lines changed, and a terminal replaying what ran.
 
+<a href="docs/excalidraw.mp4"><img src="docs/excalidraw.gif" alt="Excalidraw's interface changing from its first commit in January 2020 to December 2026, with a commit graph and terminal below" width="100%"></a>
+
+**Excalidraw, 2020 → 2026.** 60 versions tried, 51 filmed. [Watch in full quality (1080p, 60fps)](docs/excalidraw.mp4)
+
+Make your own:
+
 ```
 docker run --rm -v ./out:/app/out ghcr.io/amythkid/making-of excalidraw/excalidraw
 ```

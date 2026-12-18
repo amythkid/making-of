@@ -4,3 +4,4 @@ out
 setups/private
 .DS_Store
 *.mp4
+!docs/*.mp4
